@@ -58,4 +58,18 @@ function renderCol(){const sel=$('#cf');if(sel&&sel.options.length<2)Object.keys
 const _cf=$('#cf');if(_cf)_cf.onchange=renderCol;const _ck=$('#ck');if(_ck)_ck.onchange=renderCol;const _cs=$('#csearch');if(_cs)_cs.oninput=renderCol;const _ed=$('#ed');if(_ed)_ed.onclick=()=>{edit=!edit;$('#ed').textContent='Edit Mode: '+(edit?'On (click a card)':'Off')};
 function editCard(n){const c=CARDS[n],cr=c.t=='C'||c.t=='F';modal(`<h3>Edit ${esc(n)}</h3><div id="ep" style="text-align:center"></div>${cr?`<p>Power <input id="e1" type="number" value="${c.p}" style="width:70px"> HP <input id="e2" type="number" value="${c.h}" style="width:70px"></p>`:''}<textarea id="e3" rows="3" style="width:100%">${esc(c.x)}</textarea><p><button id="e5">Upload Art</button> <button id="e7" class="g">Remove art</button> <button id="e6" class="g">Reset card</button></p><input type="file" id="e4" accept="image/*" hidden>`);const prev=()=>$('#ep').replaceChildren(cardEl(n,{nt:1}));prev();const up=()=>{const q=CARDS[n];if(cr){q.p=+$('#e1').value||0;q.h=+$('#e2').value||0}q.x=$('#e3').value;D.edits[n]={p:q.p,h:q.h,x:q.x};save();prev();renderCol()};document.querySelectorAll('#mb input[type=number],#e3').forEach(i=>i.oninput=up);$('#e5').onclick=()=>$('#e4').click();$('#e4').onchange=async e=>{if(e.target.files[0]){D.art[n]=await shrink(e.target.files[0]);save();prev();renderCol()}};$('#e7').onclick=()=>{delete D.art[n];save();prev();renderCol()};$('#e6').onclick=()=>{delete D.edits[n];CARDS[n]={...BASE[n]};save();editCard(n);renderCol()}}
 const shrink=f=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=360;c.height=260;const x=c.getContext('2d'),s=Math.max(360/i.width,260/i.height);x.drawImage(i,(360-i.width*s)/2,(260-i.height*s)/2,i.width*s,i.height*s);r(c.toDataURL('image/jpeg',.82))};i.src=fr.result};fr.readAsDataURL(f)});
-const _ua=$('#ua');if(_ua)_ua.onclick=()=>$('#uf').click();const _uf=$('#uf');if(_uf)_uf.onchange=async e=>{let n=0;for(const f of e.target.files){if(nz(f.name)=='card back'){D.back=await
+const _ua=$('#ua');if(_ua)_ua.onclick=()=>$('#uf').click();const _uf=$('#uf');if(_uf)_uf.onchange=async e=>{let n=0;for(const f of e.target.files){if(nz(f.name)=='card back'){D.back=await shrink(f);n++;continue}const m=matchCard(f.name);if(m){D.art[m]=await shrink(f);n++}}save();renderCol();msg(n+' art files uploaded')};
+// --- WAVE BUDDY TOGGLE - FIX - AT BOTTOM ONLY ---
+(function(){
+  const bm=document.getElementById('wbm');
+  const bp=document.getElementById('wbp');
+  const bx=document.getElementById('wbx');
+  const bg=document.getElementById('wbg');
+  if(!bm||!bp) return;
+  function openBuddy(){bp.classList.add('open');bm.style.display='none';}
+  function closeBuddy(){bp.classList.remove('open');bm.style.display='grid';}
+  bm.onclick=openBuddy;
+  if(bx) bx.onclick=closeBuddy;
+  if(bg) bg.onclick=()=>{closeBuddy();go('menu');};
+  closeBuddy();
+})();
