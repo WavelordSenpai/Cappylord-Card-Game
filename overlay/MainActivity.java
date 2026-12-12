@@ -8,6 +8,7 @@ import android.provider.Settings;
 import android.webkit.JavascriptInterface;
 import android.widget.Toast;
 import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.WebViewListener;
 
 public class MainActivity extends BridgeActivity {
     private static final int REQ_OVERLAY = 1001;
@@ -17,7 +18,7 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         // DO NOT start service here before permission check - see onResume
         // Bridge: JS calls window.AndroidBridge.minimizeToBubble() / returnToApp()
-        getBridge().addWebViewListener(new com.getcapacitor.Bridge.WebViewListener() {
+        getBridge().addWebViewListener(new WebViewListener() {
             @Override
             public void onPageLoaded(android.webkit.WebView webView) {
                 webView.addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
