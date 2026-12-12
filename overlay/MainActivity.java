@@ -8,7 +8,6 @@ import android.provider.Settings;
 import android.webkit.JavascriptInterface;
 import android.widget.Toast;
 import com.getcapacitor.BridgeActivity;
-import com.getcapacitor.WebViewListener;
 
 public class MainActivity extends BridgeActivity {
     private static final int REQ_OVERLAY = 1001;
@@ -16,21 +15,15 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // DO NOT start service here before permission check - see onResume
-        // Bridge: JS calls window.AndroidBridge.minimizeToBubble() / returnToApp()
-        getBridge().addWebViewListener(new WebViewListener() {
-            @Override
-            public void onPageLoaded(android.webkit.WebView webView) {
-                webView.addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
-            }
-        });
+        // FIX: No WebViewListener - add bridge directly, works on all Capacitor 6/7/8
+        if (getBridge() != null && getBridge().getWebView() != null) {
+            getBridge().getWebView().addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
+        }
     }
 
     @Override
     public void onResume() {
         super.onResume();
-        // Check overlay permission, do NOT re-ask in loop
-        // Service is started only from minimizeToBubble() after user taps collapse
     }
 
     @Override
@@ -97,7 +90,6 @@ public class MainActivity extends BridgeActivity {
                 Intent i = new Intent(MainActivity.this, MainActivity.class);
                 i.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                 startActivity(i);
-                // Stop bubble when back in app - web bubble takes over
                 stopService(new Intent(MainActivity.this, FloatingBuddyService.class));
             });
         }
