@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0F">
+<meta name="description" content="CAPPYLORD - CappyVerse card duel. Play Solo vs AI, collect 60 cards, build decks.">
+<title>CAPPYLORD</title>
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="ld"><div><div class="logo" style="font-size:38px">CAPPYLORD</div><p>Loading the CappyVerse…</p></div></div>
+
+<div id="appShell">
+<div id="top" class="topbar" style="display:none"><span class="logo">CAPPYLORD</span><span id="who"></span><span class="hdr-actions"><button class="g" id="hm">Menu</button> <button class="g" id="lo">Logout</button></span></div>
+
+<main id="mainWrap">
+<div id="login" class="scr on"><div class="menu"><div class="logo" style="font-size:34px;text-align:center">CAPPYLORD</div><p style="text-align:center;opacity:.8">CappyVerse Duel • Solo vs AI</p><label class="sr-only" for="un">Username</label><input id="un" placeholder="Username" maxlength="20" autocomplete="username"><button id="li">Login</button><button class="g" id="gu">Play as Guest</button><p style="text-align:center;font-size:12px;opacity:.6">v0.2 • Wavelord • Stack B</p></div></div>
+
+<div id="menu" class="scr"><div class="menu"><button data-go="play">▶ Play</button><button data-go="col">🃏 Collection</button><button id="db">🛠 Deck Builder</button><button id="ht">❓ How To Play</button><button data-go="fb">⭐ Feedback</button><button data-go="set">⚙ Settings</button></div></div>
+
+<div id="play" class="scr"><h2>Solo vs AI (1v1) — choose your deck</h2><div id="pd"></div><h3>More modes</h3><div class="menu" style="margin:0"><button class="g" data-soon="Local Pass-and-Play for 2, 3 or 4 players is coming in the next build.">Pass-and-Play (2-4)</button><button class="g" data-soon="Local Multiplayer for 2, 3 or 4 players is coming in the next build.">Local Multiplayer (2-4)</button><button class="g" data-soon="Coming Soon - Online">Online Multiplayer</button></div></div>
+
+<div id="game" class="scr"><div class="hud" id="h1"></div><div class="row" id="f1"></div>
+<div class="hud"><b id="ph"></b><button id="np">Battle Phase ▶</button><button id="endTurn">End Turn ▶</button><button class="g" id="sw">ATK/DEF</button><button class="g" id="ps">Phase Shift</button><button class="g" id="cc">Concede</button></div>
+<div class="row" id="f0"></div><div class="hud" id="h0"></div><div class="row" id="hd"></div><div class="row" id="pilesRow"><span id="deckPile"></span><span id="gravePile"></span><span id="discardPick"></span></div><div id="lg"></div></div>
+
+<div id="col" class="scr"><h2>Collection / Observe Cards</h2><label class="sr-only" for="ck">Filter type</label><select id="ck"><option value="*">All types</option><option value="cappy">Cappy</option><option value="familiar">Familiar</option><option value="spirit">Spirit</option><option value="spell">Spell</option><option value="relic">Relic</option><option value="trap">Trap</option><option value="field">Field</option><option value="fusion">Fusion</option></select> <label class="sr-only" for="cf">Filter color</label><select id="cf"><option value="*">All colors</option></select> <input id="csearch" placeholder="Search cards…" maxlength="40"> <button id="ed" class="g">Edit Mode: Off</button> <button id="ua" class="g">Upload Art Files</button><input type="file" id="uf" multiple accept="image/*" hidden><p style="opacity:.7">Click a card to view in 3D. Better: drop your images into the assets folder (see README).</p><div id="cg" class="grid"></div></div>
+
+<div id="fb" class="scr"><h2>Feedback</h2><select id="fc"></select> <span id="st"></span><br><textarea id="fm" rows="2" style="width:100%;margin:6px 0" placeholder="Comment"></textarea><button id="fs">Send feedback</button><div id="fl"></div></div>
+
+<div id="set" class="scr"><h2>Settings</h2><div id="sl" class="menu"></div><p style="opacity:.6;font-size:12px">CAPPYLORD v0.2 • by Wavelord • Stack B Plain HTML</p><p><button class="g" id="adminLink">Admin</button> <button class="g" id="resetStats">Reset Stats</button></p></div>
+</main>
+
+<nav id="bottomNav" aria-label="Main navigation">
+<button data-go="menu">🏠<span>Menu</span></button>
+<button data-go="play">▶<span>Play</span></button>
+<button data-go="col">🃏<span>Cards</span></button>
+<button id="dbNav">🛠<span>Deck</span></button>
+<button data-go="fb">⭐<span>Feedback</span></button>
+<button data-go="set">⚙<span>Settings</span></button>
+</nav>
+
+<div id="md" class="ov" hidden><div class="box"><div id="mb"></div><p style="text-align:right"><button class="g" id="closeM">Close</button></p></div></div>
+<div id="vw" class="ov" hidden><div class="vwrap"><div><div id="stage"><div id="cube"><div class="face" id="ff"></div><div class="face b" id="fk"></div></div></div>
+<div style="text-align:center"><button class="g" id="v1">Front</button> <button class="g" id="v2">Back</button> <button class="g" id="va">Spin: On</button> <button class="g" id="v3">Zoom +</button> <button class="g" id="v4">Zoom −</button> <button id="v5">Close</button></div></div><div id="vi"></div></div></div>
+<div id="pv" hidden></div><div id="ts"></div><button id="bug" class="g">🐞 Bug Report</button>
+<div id="wb"><div id="wbm">🦫</div><div id="wbp"><div id="wbt"><span>🦫 Wave Buddy</span><button class="g" id="wbx">Minimize Buddy</button></div><div id="wbs">Hi, I'm CappyLord! Ask me about the rules.</div><div id="wbl"></div><div class="rw"><input id="wbi" placeholder="What does Collapse Chain do?"><button id="wbk">Ask</button></div><div class="rw"><button class="g" id="wbg">Open Game</button><button class="g" id="wbn">🔔 Notify</button></div></div></div>
+</div>
+
+<button id="bubbleFab" aria-label="Wave Buddy bubble" hidden>🦫</button>
+<div id="bubblePopup" hidden>
+<button id="bpReturn">Return to App</button>
+<button id="bpTalk">Talk to AI</button>
+<button id="bpExit">Exit App</button>
+</div>
+
+<script src="cards.js"></script><script src="game.js"></script></body></html>
