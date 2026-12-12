@@ -1,0 +1,89 @@
+name: Build APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Setup Android SDK (preinstalled)
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> $GITHUB_ENV
+          echo "SDK at: $ANDROID_HOME"
+      - name: Install deps
+        run: npm ci || npm install
+      - name: Guard - Stack B must use .js only
+        run: rm -f capacitor.config.ts && test -f capacitor.config.js && echo "capacitor.config.js OK"
+      - name: Build www BEFORE cap sync
+        run: |
+          mkdir -p www www/assets
+          cp index.html game.js cards.js style.css manifest.json sw.js www/ || true
+          cp icon-*.png www/ 2>/dev/null || true
+          cp assets/icon-*.png www/ 2>/dev/null || true
+          cp assets/icon-*.png . 2>/dev/null || true
+          cp -r assets/ www/assets/
+          ls -lh www/
+      - name: Capacitor add + sync
+        run: |
+          npx cap add android || true
+          npx cap sync android
+      - name: Install Pillow
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install Pillow
+          python3 -c "from PIL import Image; print('Pillow OK')"
+      - name: Generate icons mipmap ONLY
+        run: |
+          python3 -c "
+          from PIL import Image
+          import os, shutil
+          src = 'assets/icon-512.png' if os.path.exists('assets/icon-512.png') else 'icon-512.png'
+          sizes = {'mipmap-mdpi':48,'mipmap-hdpi':72,'mipmap-xhdpi':96,'mipmap-xxhdpi':144,'mipmap-xxxhdpi':192}
+          if os.path.exists(src):
+            im = Image.open(src).convert('RGBA')
+            for folder, size in sizes.items():
+              d = f'android/app/src/main/res/{folder}'
+              os.makedirs(d, exist_ok=True)
+              im.resize((size,size), Image.LANCZOS).save(f'{d}/ic_launcher.png')
+              im.resize((size,size), Image.LANCZOS).save(f'{d}/ic_launcher_round.png')
+            print('Icons done')
+          else:
+            print('No icon-512.png yet, skipping icons')
+          "
+          ls android/app/src/main/res/mipmap-xxxhdpi/ || true
+      - name: Kill adaptive icon
+        run: |
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          rm -f android/app/src/main/res/drawable/ic_launcher_foreground.xml
+          rm -f android/app/src/main/res/drawable-v24/ic_launcher_foreground.xml
+          rm -f android/app/src/main/res/values/ic_launcher_background.xml
+          echo "Adaptive killed"
+      - name: Apply overlay if present
+        run: |
+          if [ -f overlay/AndroidManifest.xml ]; then cp overlay/AndroidManifest.xml android/app/src/main/AndroidManifest.xml; echo "Overlay manifest applied"; fi
+          if [ -f overlay/MainActivity.java ]; then cp overlay/MainActivity.java android/app/src/main/java/com/wavelord/cappylord/MainActivity.java; echo "Overlay MainActivity applied"; fi
+          if [ -f overlay/FloatingBuddyService.java ]; then cp overlay/FloatingBuddyService.java android/app/src/main/java/com/wavelord/cappylord/FloatingBuddyService.java; echo "Overlay service applied"; fi
+          echo "Overlay step done"
+      - name: Build APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: cappylord-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
