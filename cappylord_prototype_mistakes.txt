@@ -1,0 +1,110 @@
+CAPPYLORD v0.1 - MASTER FIX LIST - DO NOT DELETE FEATURES, ONLY FIX
+Source of truth: cards.js (window.CARDS_DATA). cards.json is UNUSED, do not edit it.
+Folder structure to keep:
+cappylord/
+  index.html, style.css, game.js, cards.js, README.md
+  assets/ (60 card art + card-back.png + FILENAMES.txt)
+  print/print.html (uses ../cards.js + ../assets/)
+
+P0 - GAME BREAKING:
+1. Split End Turn: need separate always-visible Battle Phase + End Turn buttons. Currently one button #np changes label.
+2. Concede needs Are You Sure confirm. Currently 1 tap = instant Defeat.
+3. Verify AI never stalls in aiTurn() - must always endTurn().
+4. ATK/DEF + Phase Shift stuck greyed - enable when valid.
+5. First-turn attack block needs visible toast + greyed attack.
+6. Hand limit discard: player must choose discard, not auto-discard lowest.
+7. Tap = preview, tap again / Play button = confirm. Currently tap instantly plays.
+8. Freeze timing: verify Deep Freeze / Vine Snare = exactly 1 turn.
+9. Shield duration: verify Sun/Vortex Shield = 1 opponent turn only.
+10. Verify every card text has code in game.js - list text-only cards.
+
+P0 - DUEL LAYOUT MOBILE:
+11. Hand cut off - cards 180x260 fixed + zoom breaks mobile. Use transform scale + fan layout, full cards visible.
+12. Wave Buddy + Bug button fixed bottom overlap hand. Auto-minimize Buddy in duel, Bug to Menu only.
+13. Replace <span class="em">empty field</span> with dashed zone boxes. No "empty node" / "empty field" text.
+14. Add duel mat + zones: 5 Monster + 5 Spell/Trap + Field + Deck + Graveyard + Extra per player.
+15. Log #lg needs max-height 120px + scroll.
+16. LP bars need damage animation + clear numbers.
+17. Turn/Phase indicator always visible: Turn #, Whose Turn, Phase.
+18. No safe-area: add env(safe-area-inset-bottom).
+19. Only 1 media query in CSS - need <600px duel breakpoint.
+
+P1 - CARD PLAY / YU-GI-OH FEEL:
+20. Re-enable preview on phone - remove @media(max-width:800px){#pv{display:none}}.
+21. Big card preview on tap - full ATK/DEF/effect readable.
+22. Summon animation: card flies hand -> field.
+23. Attack animation: lunge/flash/damage numbers/shake, attacker vs defender.
+24. Battle result popup: destroyed / damage taken.
+25. Target selection: tap your monster, then tap enemy monster.
+26. Spell/Trap activation animation + effect text.
+27. Duel log: "Summoned X", "Attacked Y for 500", etc.
+
+P1 - ART / ASSETS:
+28. assets/ has 0 images, only FILENAMES.txt - add 60 art + card-back.png with EXACT names.
+29. Philosopher's Vial must be philosopher-s-vial.png exactly.
+30. Art must be ~360x260, load from assets/ by slug.
+31. Card back design final, consistent.
+32. 3D view must spin real art, not placeholder.
+33. Art prompts are template - need unique prompts per card for v2.
+34. Art saves to localStorage only in Collection - GitHub assets/ must be source of truth.
+35. Decks 5+6 art (Astral, Lava, etc) is v2, NOT in this build.
+
+P1 - COLLECTION / DECK BUILDER:
+36. Collection shows emoji placeholder - auto-load from assets/.
+37. Collection filter: Fusion Spells show as "spell" - need Fusion filter.
+38. Collection needs search by name.
+39. Deck Builder is fake - data-soon popup only. Need Add to Deck, 40/40 count, Save.
+40. Deck count enforce 40, copy rule max 3 (1 for Legendary/God).
+41. Edit Mode + Upload Art don't persist to GitHub - only localStorage.
+42. Lore missing for 56/60 - hide Lore if null or add lore.
+
+P2 - MENU / LOGIN / SETTINGS:
+43. Login no validation, Guest = same as Login, no difference in stats.
+44. Login screen huge empty space - center logo + Play CTA.
+45. CAPPYLORD logo unreadable - rainbow + transparent, no shadow/outline. Add text-shadow / stroke.
+46. Settings #sl empty in HTML, all JS - add fallback.
+47. Settings: Wave Buddy covers Open Game / Bug Report buttons.
+48. How To Play good, keep it, add zone diagram + turn flow pictures.
+49. Bug Report good, keep it, add auto device/screen/current screen.
+50. W/L 0W/2L from Concede bug - add Reset Stats after fix.
+51. No version - add v0.1 - Claude Build in Settings footer.
+52. Pass-and-Play / Local Multiplayer / Online are fake data-soon buttons - keep as Coming Soon, don't pretend they work.
+
+P2 - VISUAL POLISH:
+53. No duel mat - field is flat purple.
+54. Card shine exists but does nothing on placeholders - must work on real art.
+55. Buttons inconsistent - need one style system.
+56. Font sizes: card text 10px / 9px unreadable - need preview to fix.
+57. No sound feedback - summon/attack/turn change need sound, respect Sound toggle.
+58. Loading screen #ld has no hide fallback if game.js errors - stuck on Loading.
+59. maximum-scale=1 blocks zoom - allow zoom for accessibility.
+60. No favicon / meta description / theme-color.
+61. Inline onclick="closeM()" - use addEventListener.
+62. No Deck / Graveyard / Extra Deck clickable piles in HTML.
+63. No Target / Attack prompt area.
+
+P2 - GITHUB / NETLIFY:
+64. Double folder cappylord-game/cappylord-game/ - flatten to one root.
+65. README.txt -> README.md with: how to run, how to add card, how to deploy Netlify.
+66. README says "Best on computer" - fix phone layout so not true.
+67. Hardcoded paths - must work Netlify + GitHub Pages.
+68. print/print.html must stay 1 folder deep, uses ../cards.js + ../assets/.
+69. Print: add card-back x9 page for double-sided.
+70. Print: missing art should show MISSING filename, not blank.
+71. Print: add rarity to print cards.
+72. Keep print/ separate - it's for physical cards only.
+
+P2 - WAVE BUDDY:
+73. Buddy Minimize button exists - verify works, auto-minimize in duel.
+74. Buddy draggable - keep, but don't cover hand.
+75. Buddy tips every 14s - keep, but pause during Battle Phase.
+76. Notify button is fake - "will be ready in next version" - keep as Coming Soon.
+
+BALANCE / RULES TO VERIFY:
+77. Deck balance: each deck must be 40, 3+ colors, copy rule OK.
+78. Bard Cappy: All Yellow +1 Power - verify.
+79. Colorburst Myconid: +1 per color - verify.
+80. Prismalux: counts as all colors, Great Convergence win - verify.
+81. Solunara: replay Spell from discard - verify.
+82. Griffin negate Red card once per turn - verify reset.
+83. Collapse Chain: Cosmic Wavelord only, max 2 Spells, no repeats - verify.
