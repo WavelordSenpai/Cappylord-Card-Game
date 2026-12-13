@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>#ld.hide{display:none!important}</style>
 </head>
 <body>
 <div id="ld"><div><div class="logo" style="font-size:38px">CAPPYLORD</div><p>Loading the CappyVerse…</p></div></div>
@@ -57,4 +58,16 @@
 <button id="bpTalk">Talk to AI</button>
 <button id="bpExit">Exit App</button>
 </div>
-<script src="cards.js"></script><script src="game.js"></script></body></html>
+<script src="cards.js"></script><script src="game.js"></script>
+<script>
+// FIXED LOADER - hides no matter what
+(function(){
+  function hideLoader(){
+    var ld = document.getElementById('ld');
+    if(ld){ ld.classList.add('hide'); ld.style.display='none'; }
+  }
+  window.addEventListener('load', function(){ setTimeout(hideLoader, 800); });
+  setTimeout(hideLoader, 2500);
+})();
+</script>
+</body></html>
