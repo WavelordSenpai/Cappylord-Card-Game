@@ -19,24 +19,29 @@
 <div id="appShell">
 <div id="top" class="topbar" style="display:none"><span class="logo">CAPPYLORD</span><span id="who"></span><span class="hdr-actions"><button class="g" id="hm">Menu</button> <button class="g" id="lo">Logout</button></span></div>
 <main id="mainWrap">
-<div id="login" class="scr on"><div class="menu"><div class="logo" style="font-size:34px;text-align:center">CAPPYLORD</div><p style="text-align:center;opacity:.8">CappyVerse Duel • Solo vs AI</p><label class="sr-only" for="un">Username</label><input id="un" placeholder="Username" maxlength="20" autocomplete="username"><button id="li">Login</button><button class="g" id="gu">Play as Guest</button><p style="text-align:center;font-size:12px;opacity:.6">v0.4 • Wavelord • Real Board</p></div></div>
+<div id="login" class="scr on"><div class="menu"><div class="logo" style="font-size:34px;text-align:center">CAPPYLORD</div><p style="text-align:center;opacity:.8">CappyVerse Duel • Solo vs AI</p><label class="sr-only" for="un">Username</label><input id="un" placeholder="Username" maxlength="20" autocomplete="username"><button id="li">Login / Create</button><button class="g" id="gu">Play as Guest</button><p style="text-align:center;font-size:12px;opacity:.6">v0.5 • Wavelord • YGO Board</p></div></div>
 <div id="menu" class="scr"><div class="menu"><button data-go="play">▶ Play</button><button data-go="col">🃏 Collection</button><button id="db">🛠 Deck Builder</button><button id="ht">❓ How To Play</button><button data-go="fb">⭐ Feedback</button><button data-go="set">⚙ Settings</button></div></div>
 <div id="play" class="scr"><h2>Solo vs AI (1v1) — choose your deck</h2><div id="pd"></div><h3>More modes</h3><div class="menu" style="margin:0"><button class="g" data-soon="Local Pass-and-Play for 2, 3 or 4 players is coming in the next build.">Pass-and-Play (2-4)</button><button class="g" data-soon="Local Multiplayer for 2, 3 or 4 players is coming in the next build.">Local Multiplayer (2-4)</button><button class="g" data-soon="Coming Soon - Online">Online Multiplayer</button></div></div>
 <div id="game" class="scr">
-<div class="duel-board">
-<div class="duel-player ai"><div class="duel-avatar">🤖</div><div class="duel-info"><b>AI — <span id="aiDeckName"></span></b><div class="hpbar"><div id="aiHpBar" class="hpfill"></div><span id="aiHpTxt"></span></div><div class="meta"><span id="h1"></span></div></div></div>
-<div class="field" id="f1"></div>
+<div class="ygo-board">
+<div class="ygo-top"><div class="ygo-player ai"><div class="ygo-av">🤖</div><div class="ygo-info"><b>AI — <span id="aiDeckName"></span></b><div class="hpbar"><div id="aiHpBar" class="hpfill"></div><span id="aiHpTxt"></span></div><span id="h1" class="meta"></span></div></div><div class="ygo-side"><div class="ygo-mini"><span>FIELD</span><div id="aiFieldZone" class="mini-slot">—</div></div><div class="ygo-mini"><span>DECK</span><div id="aiDeckPile" class="mini-slot deck">📦</div></div><div class="ygo-mini"><span>GRAVE</span><div id="aiGravePile" class="mini-slot">0</div></div></div></div>
+<div class="ygo-label">AI CAPPY ZONE — tap a card to read it</div>
+<div class="field ygo-monster" id="f1"></div>
+<div class="field ygo-spell" id="s1"></div>
 <div class="battle-line"><div id="battleMsg">Your Turn</div><div class="battle-controls"><b id="ph" style="display:none"></b><button id="np">⚔️ Battle Phase</button><button id="endTurn">End Turn ▶</button><button class="g" id="sw">ATK/DEF</button><button class="g" id="ps">Phase Shift</button><button class="g" id="cc">Concede</button></div><div id="fxLayer"></div></div>
-<div class="field" id="f0"></div>
-<div class="duel-player you"><div class="duel-avatar">🦫</div><div class="duel-info"><b><span id="youName">You</span></b><div class="hpbar"><div id="youHpBar" class="hpfill you"></div><span id="youHpTxt"></span></div><div class="meta"><span id="h0"></span></div></div></div>
-<div class="hand-label">Your Hand — tap a card to play it</div>
+<div class="ygo-label">YOUR SPELL / TRAP ZONE</div>
+<div class="field ygo-spell" id="s0"></div>
+<div class="ygo-label">YOUR CAPPY ZONE — tap your Cappy, then AI Cappy</div>
+<div class="field ygo-monster" id="f0"></div>
+<div class="ygo-top you"><div class="ygo-player"><div class="ygo-av">🦫</div><div class="ygo-info"><b><span id="youName">You</span></b><div class="hpbar"><div id="youHpBar" class="hpfill you"></div><span id="youHpTxt"></span></div><span id="h0" class="meta"></span></div></div><div class="ygo-side"><div class="ygo-mini"><span>FIELD</span><div id="youFieldZone" class="mini-slot">—</div></div><div class="ygo-mini"><span>DECK</span><div id="youDeckPile" class="mini-slot deck">📦</div></div><div class="ygo-mini"><span>GRAVE</span><div id="youGravePile" class="mini-slot">0</div></div></div></div>
+<div class="hand-label">YOUR HAND — tap a card to play it</div>
 <div class="hand" id="hd"></div>
 <div class="row" id="pilesRow"><span id="deckPile"></span><span id="gravePile"></span><span id="discardPick"></span></div><div id="lg"></div>
 </div>
 </div>
 <div id="col" class="scr"><h2>Collection / Observe Cards</h2><label class="sr-only" for="ck">Filter type</label><select id="ck"><option value="*">All types</option><option value="cappy">Cappy</option><option value="familiar">Familiar</option><option value="spirit">Spirit</option><option value="spell">Spell</option><option value="relic">Relic</option><option value="trap">Trap</option><option value="field">Field</option><option value="fusion">Fusion</option></select> <label class="sr-only" for="cf">Filter color</label><select id="cf"><option value="*">All colors</option></select> <input id="csearch" placeholder="Search cards…" maxlength="40"> <button id="ed" class="g">Edit Mode: Off</button> <button id="ua" class="g">Upload Art Files</button><input type="file" id="uf" multiple accept="image/*" hidden><p style="opacity:.7">Click a card to view in 3D. Better: drop your images into the assets folder (see README).</p><div id="cg" class="grid"></div></div>
 <div id="fb" class="scr"><h2>Feedback</h2><select id="fc"></select> <span id="st"></span><br><textarea id="fm" rows="2" style="width:100%;margin:6px 0" placeholder="Comment"></textarea><button id="fs">Send feedback</button><div id="fl"></div></div>
-<div id="set" class="scr"><h2>Settings</h2><div id="sl" class="menu"></div><p style="opacity:.6;font-size:12px">CAPPYLORD v0.4 • by Wavelord</p><p><button class="g" id="adminLink">Admin</button> <button class="g" id="resetStats">Reset Stats</button></p></div>
+<div id="set" class="scr"><h2>Settings</h2><div id="sl" class="menu"></div><p style="opacity:.6;font-size:12px">CAPPYLORD v0.5 • by Wavelord</p><p><button class="g" id="adminLink">Admin</button> <button class="g" id="resetStats">Reset Stats</button></p></div>
 </main>
 <nav id="bottomNav" aria-label="Main navigation"><button data-go="menu">🏠<span>Menu</span></button><button data-go="play">▶<span>Play</span></button><button data-go="col">🃏<span>Cards</span></button><button id="dbNav">🛠<span>Deck</span></button><button data-go="fb">⭐<span>Feedback</span></button><button data-go="set">⚙<span>Settings</span></button></nav>
 <div id="md" class="ov" hidden><div class="box"><div id="mb"></div><p style="text-align:right"><button class="g" id="closeM">Close</button></p></div></div>
